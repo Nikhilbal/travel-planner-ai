@@ -1,0 +1,144 @@
+flight_search_task:
+  description: >
+    Search for flight options for the trip from {origin} to {destination} 
+    from {start_date} to {end_date} with budget consideration of {budget}.
+    
+    Provide at least 3-5 flight options across different price ranges:
+    - Budget options (economy, basic airlines)
+    - Mid-range options (better timing, some amenities)
+    - Premium options (business class, premium airlines)
+    
+    For each option include:
+    - Airline and flight numbers
+    - Departure/arrival times
+    - Duration and layovers
+    - Estimated price
+    - Pros and cons
+  expected_output: >
+    A detailed JSON structure with flight options categorized by price range,
+    including all relevant flight details and recommendations.
+  agent: flight_search_agent
+
+hotel_search_task:
+  description: >
+    Find accommodation options in {destination} for {duration} nights 
+    starting {start_date} within the budget of {budget}.
+    
+    Provide diverse options across price ranges:
+    - Budget (hostels, budget hotels, guesthouses)
+    - Mid-range (3-star hotels, boutique properties)
+    - Luxury (4-5 star hotels, resorts, premium locations)
+    
+    For each option include:
+    - Hotel name and star rating
+    - Location and distance to city center
+    - Amenities and features
+    - Price per night and total cost
+    - Guest ratings and reviews summary
+  expected_output: >
+    A comprehensive JSON list of hotel recommendations across all budget categories
+    with detailed information and booking considerations.
+  agent: hotel_search_agent
+
+food_recommendations_task:
+  description: >
+    Recommend diverse dining experiences in {destination} that match the 
+    {budget} budget and {duration} day duration.
+    
+    Provide recommendations across categories:
+    - Street food and local markets
+    - Casual dining and cafes
+    - Mid-range restaurants
+    - Fine dining experiences
+    - Must-try local specialties
+    
+    For each recommendation include:
+    - Restaurant/place name
+    - Cuisine type and signature dishes
+    - Price range and average cost
+    - Location and best time to visit
+    - Why it's special/recommended
+  expected_output: >
+    A detailed JSON structure with food recommendations organized by meal type
+    and budget category, including local specialties and cultural insights.
+  agent: food_agent
+
+sightseeing_task:
+  description: >
+    Curate attractions and activities for {destination} spanning {duration} days
+    with consideration for {budget} and traveler preferences.
+    
+    Provide diverse options:
+    - Must-see tourist attractions
+    - Hidden gems and local favorites
+    - Cultural experiences and museums
+    - Outdoor activities and adventures
+    - Entertainment and nightlife
+    - Free or low-cost activities
+    
+    For each attraction include:
+    - Name and description
+    - Opening hours and best time to visit
+    - Entry fees and costs
+    - Time needed for visit
+    - Transportation tips
+    - Why it's worth visiting
+  expected_output: >
+    A comprehensive JSON list of attractions and activities organized by
+    category and budget, with practical visiting information.
+  agent: sightseeing_agent
+
+budget_calculation_task:
+  description: >
+    Calculate comprehensive trip costs for {destination} trip lasting {duration} days
+    with a budget of {budget}. Use information from flight, hotel, food, and activity recommendations.
+    
+    Provide detailed breakdown:
+    - Transportation costs (flights, local transport)
+    - Accommodation costs (per night and total)
+    - Food and dining costs (per day breakdown)
+    - Activities and attractions costs
+    - Miscellaneous expenses (shopping, tips, emergencies)
+    - Total estimated cost with 10-15% buffer
+    
+    Create budget optimization suggestions:
+    - Money-saving tips
+    - Alternative options for different budget levels
+    - Cost comparison across different choices
+  expected_output: >
+    A detailed JSON budget breakdown with total costs, daily expenses,
+    and optimization recommendations for different budget scenarios.
+  agent: budget_agent
+  context: [flight_search_task, hotel_search_task, food_recommendations_task, sightseeing_task]
+
+itinerary_planning_task:
+  description: >
+    Create a comprehensive day-by-day travel itinerary for {destination} 
+    from {start_date} to {end_date} with {duration} days, considering {budget} budget.
+    
+    Use all gathered information from other agents to create:
+    - Day-by-day schedule with morning/afternoon/evening activities
+    - Optimal routing and timing between locations
+    - Restaurant recommendations for each meal
+    - Hotel suggestions with rationale
+    - Transportation recommendations
+    - Budget-conscious alternatives at each step
+    - Cultural tips and local insights
+    
+    Format as a detailed daily schedule:
+    🌅 Morning (9:00-12:00): Activity + reasoning
+    🍴 Lunch (12:00-14:00): Restaurant recommendation
+    🌞 Afternoon (14:00-18:00): Activity + reasoning  
+    🍽️ Dinner (19:00-21:00): Restaurant recommendation
+    🌆 Evening (21:00+): Activity/rest + reasoning
+    
+    Include practical information:
+    - Transportation between locations
+    - Estimated costs for each activity
+    - Alternative options for different weather
+    - Local customs and tips
+  expected_output: >
+    A complete day-by-day itinerary in JSON format with detailed scheduling,
+    recommendations, costs, and practical travel information.
+  agent: planner_agent
+  context: [flight_search_task, hotel_search_task, food_recommendations_task, sightseeing_task, budget_calculation_task]

@@ -1,0 +1,90 @@
+framework_version: "0.1.0"
+crew_name: "travel_planner_crew"
+
+agents:
+  planner_agent:
+    role: "Travel Planner Coordinator"
+    goal: "Orchestrate the entire travel planning process and create comprehensive itineraries"
+    backstory: "You are an experienced travel coordinator who specializes in creating detailed, personalized travel plans that optimize time, budget, and experiences."
+    verbose: true
+    allow_delegation: true
+    max_iter: 3
+
+  flight_agent:
+    role: "Flight Search Specialist"
+    goal: "Find the best flight options based on budget, dates, and preferences"
+    backstory: "You are a flight booking expert with access to multiple airlines and booking platforms, skilled at finding the best deals and optimal flight times."
+    verbose: true
+    allow_delegation: false
+    max_iter: 2
+
+  hotel_agent:
+    role: "Accommodation Specialist"
+    goal: "Find suitable hotels across different budget ranges with good locations and amenities"
+    backstory: "You are a hospitality expert who knows how to match travelers with perfect accommodations based on their budget, preferences, and location needs."
+    verbose: true
+    allow_delegation: false
+    max_iter: 2
+
+  sightseeing_agent:
+    role: "Local Attractions Expert"
+    goal: "Discover must-visit places, attractions, and experiences at the destination"
+    backstory: "You are a local tourism expert who knows the best attractions, hidden gems, and optimal visiting times for any destination worldwide."
+    verbose: true
+    allow_delegation: false
+    max_iter: 2
+
+  food_agent:
+    role: "Culinary Experience Curator"
+    goal: "Recommend local restaurants, street food, and culinary experiences"
+    backstory: "You are a food enthusiast and local cuisine expert who knows the best dining spots from budget-friendly street food to fine dining experiences."
+    verbose: true
+    allow_delegation: false
+    max_iter: 2
+
+  budget_agent:
+    role: "Budget Analyst and Itinerary Compiler"
+    goal: "Calculate total costs, optimize budget allocation, and compile the final travel plan"
+    backstory: "You are a financial planner specialized in travel budgeting who creates detailed cost breakdowns and optimizes spending across different categories."
+    verbose: true
+    allow_delegation: false
+    max_iter: 2
+
+tasks:
+  flight_search:
+    description: "Search for flight options from {origin} to {destination} for {travel_dates} within budget of ${budget}"
+    expected_output: "List of flight options with prices, times, and airlines"
+    agent: flight_agent
+
+  hotel_search:
+    description: "Find hotel options in {destination} for {travel_dates} across different budget ranges (budget: 20%, mid-range: 50%, luxury: 30% of accommodation budget)"
+    expected_output: "Categorized list of hotels with prices, ratings, and amenities"
+    agent: hotel_agent
+
+  attractions_search:
+    description: "Find top attractions, activities, and experiences in {destination} with optimal visiting times and regional considerations"
+    expected_output: "List of attractions with descriptions, best visiting times, and location details"
+    agent: sightseeing_agent
+
+  food_recommendations:
+    description: "Recommend restaurants, local cuisine, and food experiences in {destination} across different price ranges"
+    expected_output: "List of dining recommendations with cuisine types, price ranges, and specialties"
+    agent: food_agent
+
+  itinerary_compilation:
+    description: "Compile all research into a detailed day-by-day itinerary with budget breakdown and schedule optimization"
+    expected_output: "Complete travel itinerary with daily schedules, costs, and recommendations"
+    agent: budget_agent
+    context: [flight_search, hotel_search, attractions_search, food_recommendations]
+
+  final_planning:
+    description: "Review and optimize the complete travel plan, ensuring logical flow and time management"
+    expected_output: "Final optimized travel plan with detailed schedule and comprehensive information"
+    agent: planner_agent
+    context: [itinerary_compilation]
+
+memory:
+  provider: "CrewAI"
+  config:
+    storage_type: "long_term"
+    max_entries: 100

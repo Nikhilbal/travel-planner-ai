@@ -1,0 +1,12 @@
+[build]
+  base = "frontend"
+  publish = "out"
+  command = "npm run build"
+
+[build.environment]
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
